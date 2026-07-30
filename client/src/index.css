@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-poppins: "Poppins", sans-serif;
+  --font-playfair: "Playfair Display", serif;
+  --color-luxury-black: #111111;
+  --color-luxury-gold: #D4AF37;
+  --color-luxury-gold-light: #F0C040;
+  --color-luxury-white: #FFFFFF;
+  --color-luxury-gray-light: #F7F7F7;
+  --color-luxury-gray-dark: #1E1E1E;
+  --color-luxury-orange: #E8622A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-poppins bg-luxury-gray-light text-luxury-black antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-luxury-gold text-luxury-black font-semibold py-3 px-8 rounded-full shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(212,175,55,0.4)];
+  }
+  
+  .btn-outline {
+    @apply border-2 border-luxury-gold text-luxury-gold font-semibold py-3 px-8 rounded-full transition-all duration-300 hover:bg-luxury-gold hover:text-luxury-black hover:-translate-y-1;
+  }
+  
+  .glass-panel {
+    @apply bg-luxury-black/80 backdrop-blur-md border border-white/10;
+  }
+  
+  .luxury-card {
+    @apply bg-luxury-black text-luxury-white rounded-2xl p-6 transition-all duration-300 hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:-translate-y-2 border border-white/5 hover:border-luxury-gold/50;
+  }
+}
